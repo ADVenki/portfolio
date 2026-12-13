@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Venkatesh | Analytics portfolio</title>
-<meta name="claude:search" content="Portfolio of Venkatesh, business intelligence and analytics manager: an interactive 3D data model, medallion layers, a CRM migration demo, projects, certifications and contact details.">
+<title>Venkatesh | BI and analytics manager, SQL, data modelling, Power BI</title>
+<meta name="description" content="Business Intelligence Manager with 7+ years in SQL, data modelling, Power BI and CRM analytics. Projects, case studies and résumé.">
+<link rel="canonical" href="https://advenki.github.io/portfolio/">
+<meta property="og:type" content="profile"><meta property="og:url" content="https://advenki.github.io/portfolio/">
+<meta property="og:title" content="Venkatesh | BI and analytics portfolio"><meta property="og:description" content="Business Intelligence Manager with 7+ years in SQL, data modelling, Power BI and CRM analytics. Projects, case studies and résumé.">
+<meta property="og:image" content="https://advenki.github.io/portfolio/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1640'/%3E%3Cpath d='M8 8l8 17 8-17' fill='none' stroke='%23f5b942' stroke-width='4'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Venkatesh", "jobTitle": "Manager, Business Intelligence", "url": "https://advenki.github.io/portfolio/", "sameAs": ["https://www.linkedin.com/in/venkatesh-venki29"]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0f1640;--ink2:#1a2460;--paper:#f3f5fc;--text:#141c48;--mute:#59638f;--gold:#f5b942;--teal:#35d3c3;--blue:#8da2ff;--line:#ffffff1f}
@@ -23,7 +30,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px so
 pre{margin:0;background:#080d2b;color:#dfe5ff;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;font:13px/1.65 'IBM Plex Mono',monospace}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}section{padding:62px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
+</style><style>.who{font-weight:600;color:var(--gold);margin:0 0 10px;font-size:1.05rem}</style></head><body>
 
 <style>
 .hero{padding:0 0 70px;overflow:hidden;background:radial-gradient(80% 70% at 72% 40%,#2c3a92 0,var(--ink) 70%)}
@@ -45,10 +52,11 @@ nav.wrap{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:22px;padding-botto
 </style>
 <div id="static">
 <header class="hero dark">
-<nav class="wrap"><b>Venkatesh</b><a href="#layers">Data layers</a><a href="#migration">Migration</a><a href="#work">Projects</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></nav>
+<nav class="wrap"><b>Venkatesh</b><a href="#layers">Data layers</a><a href="#migration">Migration</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certs">Certificates</a><a href="#contact">Contact</a><a href="resume.pdf" download="Venkatesh_Resume.pdf">Résumé</a></nav>
 <div class="wrap hg"><div>
+<p class="who">Business Intelligence Manager, EC-Council</p>
 <h1>Data models that sales and business teams can trust.</h1>
-<p class="lead">I'm Venkatesh, a BI and analytics manager in Hyderabad with 7+ years in SQL, semantic modelling, Power BI and CRM data. Open to remote roles.</p>
+<p class="lead">Based in Hyderabad, with 7+ years in SQL, semantic modelling, Power BI and CRM data. Open to remote roles.</p>
 <div class="row" style="margin-top:24px"><a class="btn" href="#work">View projects</a><a class="btn ghost" href="#contact">Contact me</a><button class="btn ghost" id="tour">Take the 3D tour</button></div>
 </div>
 <div><div id="scene"><div id="plane"></div></div><p id="note" aria-live="polite">A sales data model. Select a table to see how I use it.</p></div>
@@ -110,7 +118,7 @@ nav.wrap{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:22px;padding-botto
 
 <style>.bar{display:flex;justify-content:space-between;width:var(--w);min-width:190px;margin:0 auto 12px;padding:11px 16px;border-radius:8px;background:linear-gradient(180deg,#4fe0d0,#27b3a5);color:var(--ink);font-weight:600;box-shadow:0 7px 0 #17756d}</style>
 <section id="dbt" class="dark"><div class="wrap two"><div><h2>Sales pipeline in dbt</h2>
-<p class="lead">An independent practice project on synthetic data, built with AI assistance. It is not production work.</p>
+<p class="lead">An independent project on synthetic data, built outside my day job with an AI coding assistant and checked with dbt tests.</p>
 <p class="lead">Fact tables for deals and deal stage history, owner, company and stage dimensions, data tests and a unit test. Testing showed that a late CRM record could be skipped while every check passed, so the load now looks for unseen record IDs and a test guards it.</p></div>
 <div><h3 style="margin-bottom:18px">Deals reaching each stage (synthetic)</h3><div class="bar" style="--w:100%"><span>Qualified</span><span>198</span></div><div class="bar" style="--w:74%"><span>Demo</span><span>146</span></div><div class="bar" style="--w:55%"><span>Proposal</span><span>109</span></div><div class="bar" style="--w:42%"><span>Negotiation</span><span>66</span></div><div class="bar" style="--w:34%"><span>Closed won</span><span>34</span></div></div></div></section>
 
@@ -123,7 +131,7 @@ nav.wrap{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:22px;padding-botto
 
 <style>.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-top:26px}.sk ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.sk li{border:1px solid var(--line);background:#ffffff0d;border-radius:8px;padding:5px 12px}</style>
 <section id="skills" class="dark"><div class="wrap"><h2>Skills</h2><div class="sk">
-<div><h3>Modelling and SQL</h3><ul><li>Dimensional modelling</li><li>Star schema</li><li>SCD Type 1 and 2</li><li>CTEs and window functions</li><li>Stored procedures</li><li>dbt (learning)</li></ul></div>
+<div><h3>Modelling and SQL</h3><ul><li>Dimensional modelling</li><li>Star schema</li><li>SCD Type 1 and 2</li><li>CTEs and window functions</li><li>Stored procedures</li><li>dbt (independent project)</li></ul></div>
 <div><h3>Power BI and semantic layer</h3><ul><li>Advanced DAX</li><li>Power Query (M)</li><li>RLS and OLS</li><li>Tabular Editor C#</li><li>DAX Studio</li><li>ALM Toolkit</li></ul></div>
 <div><h3>Platforms and automation</h3><ul><li>Microsoft Fabric</li><li>Data Factory</li><li>Synapse</li><li>Databricks</li><li>Power Automate</li><li>Azure DevOps and Git</li></ul></div>
 <div><h3>Business systems</h3><ul><li>Salesforce</li><li>Zoho</li><li>HubSpot</li><li>Zendesk</li><li>Dialpad</li><li>SharePoint</li></ul></div></div></div></section>
@@ -178,7 +186,7 @@ body.story #static{display:none}body.story #story{display:block}body.story{backg
 </style>
 <div id="story"><div id="view"><div class="rail" id="rail"></div><div class="hud"><button id="prev">Back</button><select id="jump" aria-label="Jump to chapter"></select><button id="nxt">Next</button></div></div></div>
 <div class="switch" role="group" aria-label="Choose a view"><button id="vs" aria-pressed="true">Static view</button><button id="v3" aria-pressed="false">3D story view</button></div>
-<script type="application/json" id="data">{"updates": [{"date": "Dec 2026", "text": "Built a dbt sales pipeline project on synthetic CRM data, with AI assistance."}, {"date": "Oct 2026", "text": "Completed Claude 101 from Claude Academy, Anthropic."}, {"date": "May 2026", "text": "Earned the TestDome SQL certificate and Google's AI Integration certificate."}], "projects": [{"a": "sales", "t": "Zoho to Salesforce migration", "d": "Rebuilt CRM reporting for International, US and other business units, including Global Services invoices. Used Tabular Editor scripts to add and swap relationships, and validated the data before sign-off.", "s": ["Zoho", "Salesforce", "Tabular Editor", "Validation"], "case": {"challenge": "CRM was moving from Zoho to Salesforce, and reporting for International, US and other business units, including Global Services invoices, had to keep working.", "did": "Rebuilt the reporting. Wrote Tabular Editor C# scripts to add measures in bulk and to create and swap relationships. Validated the data.", "result": "Stakeholder sign-off, with much less repetitive model work."}}, {"a": "sales", "t": "Sales rep productivity", "d": "Calls, meetings, emails, leave and holidays in one model that scores each rep's day for sales leadership.", "s": ["Dialpad", "Ozonetel", "Salesken", "DAX"], "case": {"challenge": "Sales leadership needed one view of each rep's day, while activity sat in separate calling, meeting, email and leave systems.", "did": "Unified Dialpad, Ozonetel, Salesken, Teams, Outlook and HR leave data into one model.", "result": "Daily rep-level productivity scores for sales leadership."}}, {"a": "sales", "t": "HubSpot deal pipeline", "d": "Stage conversion, disqualification heatmap and closed-lost causes show where deals stall.", "s": ["HubSpot", "Power BI", "Funnel model"], "case": {"challenge": "Sales needed to see where deals stall.", "did": "Built a HubSpot pipeline dashboard with stage conversion rates, a disqualification heatmap and a closed-lost root-cause breakdown.", "result": "Sales can see the stages and reasons behind lost deals."}}, {"a": "sales", "t": "Marketing full funnel", "d": "Leads to MQL to SQL, cost per lead, ROAS and channel attribution for weekly budget decisions.", "s": ["Attribution", "ROAS", "DAX"], "case": {"challenge": "Weekly campaign budget decisions needed the funnel from first lead to sales-qualified lead.", "did": "Delivered Leads, MQL, SQL, cost per lead, ROAS and channel attribution.", "result": "Used for weekly campaign budget decisions."}}, {"a": "platform", "t": "Automated refresh and ingestion", "d": "Power Automate flows run refresh schedules and file email attachments into SharePoint for recurring data feeds.", "s": ["Power Automate", "Outlook", "SharePoint"]}, {"a": "platform", "t": "Central semantic model", "d": "One source of truth behind 15+ dashboards, with row and object level security and 40% less duplication.", "s": ["Star schema", "RLS and OLS", "Dataflows"], "case": {"challenge": "Reports needed a single source of truth instead of repeating the same logic.", "did": "Designed a star and composite schema semantic model with row level security.", "result": "Cross-report duplication cut by 40%."}}, {"a": "platform", "t": "Data governance framework", "d": "Ownership, access control, naming, documentation and audit trails, adopted across BI workspaces.", "s": ["Policy", "Lineage", "Standards"], "case": {"challenge": "BI workspaces needed shared rules for who owns data and who can see it.", "did": "Designed a framework covering ownership, access control, naming, metric documentation and audit trails.", "result": "Adopted across all BI workspaces."}}, {"a": "platform", "t": "Multi-source integration", "d": "10+ sources joined with validation, reconciliation and incremental loads.", "s": ["SQL Server", "Databricks", "REST APIs", "Data Factory"]}, {"a": "platform", "t": "Fabric lakehouse BI", "d": "Lakehouse ingestion and Dataflows Gen2 feeding a Direct Lake semantic model.", "s": ["Microsoft Fabric", "Direct Lake"]}, {"a": "ops", "t": "Zendesk support intelligence", "d": "SLA breaches, stage counts and agent load helped the team reduce first response time.", "s": ["Zendesk", "SLA", "Power BI"]}, {"a": "ops", "t": "HR workforce analytics", "d": "Attrition cohorts and hiring velocity in a monthly leadership pack.", "s": ["HR data", "Cohorts"]}], "certs": [{"t": "Claude 101", "by": "Claude Academy, Anthropic", "when": "Issued Oct 2026"}, {"t": "SQL", "by": "TestDome", "when": "Issued May 2026", "url": "https://www.testdome.com/certificates/0fa128baae084231a5d3e6452bc56abc"}, {"t": "AI Integration", "by": "Google", "when": "Issued May 2026"}, {"t": "Databricks for Business Leaders", "by": "Simplilearn", "when": "Issued Apr 2026"}, {"t": "Power BI Data Analyst Associate (PL-300)", "by": "Microsoft", "when": "Earned Dec 2022, expired Dec 2023"}]}</script>
+<script type="application/json" id="data">{"updates": [{"date": "Dec 2026", "text": "Built an independent dbt sales pipeline project on synthetic CRM data."}, {"date": "Oct 2026", "text": "Completed Claude 101 from Claude Academy, Anthropic."}, {"date": "May 2026", "text": "Earned the TestDome SQL certificate and Google's AI Integration certificate."}], "projects": [{"a": "sales", "t": "Zoho to Salesforce migration", "d": "Rebuilt CRM reporting for International, US and other business units, including Global Services invoices. Used Tabular Editor scripts to add and swap relationships, and validated the data before sign-off.", "s": ["Zoho", "Salesforce", "Tabular Editor", "Validation"], "case": {"challenge": "CRM was moving from Zoho to Salesforce, and reporting for International, US and other business units, including Global Services invoices, had to keep working.", "did": "Rebuilt the reporting. Wrote Tabular Editor C# scripts to add measures in bulk and to create and swap relationships. Validated the data.", "result": "Stakeholder sign-off, with much less repetitive model work."}}, {"a": "sales", "t": "Sales rep productivity", "d": "Calls, meetings, emails, leave and holidays in one model that scores each rep's day for sales leadership.", "s": ["Dialpad", "Ozonetel", "Salesken", "DAX"], "case": {"challenge": "Sales leadership needed one view of each rep's day, while activity sat in separate calling, meeting, email and leave systems.", "did": "Unified Dialpad, Ozonetel, Salesken, Teams, Outlook and HR leave data into one model.", "result": "Daily rep-level productivity scores for sales leadership."}}, {"a": "sales", "t": "HubSpot deal pipeline", "d": "Stage conversion, disqualification heatmap and closed-lost causes show where deals stall.", "s": ["HubSpot", "Power BI", "Funnel model"], "case": {"challenge": "Sales needed to see where deals stall.", "did": "Built a HubSpot pipeline dashboard with stage conversion rates, a disqualification heatmap and a closed-lost root-cause breakdown.", "result": "Sales can see the stages and reasons behind lost deals."}}, {"a": "sales", "t": "Marketing full funnel", "d": "Leads to MQL to SQL, cost per lead, ROAS and channel attribution for weekly budget decisions.", "s": ["Attribution", "ROAS", "DAX"], "case": {"challenge": "Weekly campaign budget decisions needed the funnel from first lead to sales-qualified lead.", "did": "Delivered Leads, MQL, SQL, cost per lead, ROAS and channel attribution.", "result": "Used for weekly campaign budget decisions."}}, {"a": "platform", "t": "Automated refresh and ingestion", "d": "Power Automate flows run refresh schedules and file email attachments into SharePoint for recurring data feeds.", "s": ["Power Automate", "Outlook", "SharePoint"]}, {"a": "platform", "t": "Central semantic model", "d": "One source of truth behind 15+ dashboards, with row and object level security and 40% less duplication.", "s": ["Star schema", "RLS and OLS", "Dataflows"], "case": {"challenge": "Reports needed a single source of truth instead of repeating the same logic.", "did": "Designed a star and composite schema semantic model with row level security.", "result": "Cross-report duplication cut by 40%."}}, {"a": "platform", "t": "Data governance framework", "d": "Ownership, access control, naming, documentation and audit trails, adopted across BI workspaces.", "s": ["Policy", "Lineage", "Standards"], "case": {"challenge": "BI workspaces needed shared rules for who owns data and who can see it.", "did": "Designed a framework covering ownership, access control, naming, metric documentation and audit trails.", "result": "Adopted across all BI workspaces."}}, {"a": "platform", "t": "Multi-source integration", "d": "10+ sources joined with validation, reconciliation and incremental loads.", "s": ["SQL Server", "Databricks", "REST APIs", "Data Factory"]}, {"a": "platform", "t": "Fabric lakehouse BI", "d": "Lakehouse ingestion and Dataflows Gen2 feeding a Direct Lake semantic model.", "s": ["Microsoft Fabric", "Direct Lake"]}, {"a": "ops", "t": "Zendesk support intelligence", "d": "SLA breaches, stage counts and agent load helped the team reduce first response time.", "s": ["Zendesk", "SLA", "Power BI"]}, {"a": "ops", "t": "HR workforce analytics", "d": "Attrition cohorts and hiring velocity in a monthly leadership pack.", "s": ["HR data", "Cohorts"]}], "certs": [{"t": "SQL", "by": "TestDome", "when": "Issued May 2026", "url": "https://www.testdome.com/certificates/0fa128baae084231a5d3e6452bc56abc"}, {"t": "AI Integration", "by": "Google", "when": "Issued May 2026"}, {"t": "Databricks for Business Leaders", "by": "Simplilearn", "when": "Issued Apr 2026"}, {"t": "Power BI Data Analyst Associate (PL-300)", "by": "Microsoft", "when": "Earned Dec 2022, expired Dec 2023"}, {"t": "Claude 101", "by": "Claude Academy, Anthropic", "when": "Issued Oct 2026"}]}</script>
 <script>
 const $=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
@@ -303,7 +311,7 @@ $('copyp').onclick=async()=>{getSelection().selectAllChildren($('phone'));$('sai
      'Automated refresh and ingestion':[['Email arrives','Power Automate reads incoming Outlook mail.'],['File it','Attachments and links are saved to SharePoint folders.'],['Refresh','Flows run the refresh schedules, replacing manual work.']]}[t];
      return{n:t,h:t,p:p?p.d:'',s:steps}}),
    {n:'More projects',h:'More projects',p:'Select any project.',s:data.projects.filter(p=>!main.includes(p.t)).map(p=>[p.t,p.d])},
-   {n:'dbt practice project',h:'Practising dbt',p:'Independent project on synthetic data, built with AI assistance. Not production work.',s:[
+   {n:'dbt project',h:'Sales models in dbt',p:'An independent project on synthetic data, built outside my day job and checked with dbt tests.',s:[
      ['Model','Facts for deals and stage history, with owner, company and stage dimensions.'],['Test','Data tests, a unit test and a reconciliation warning.'],['Fix','Testing showed a late record could be skipped. The load now finds unseen record IDs.']]},
    {n:'Experience',h:'Experience',p:'',s:[['BI Developer, TCS','July 2019 to December 2022. Client Power BI solutions: SQL, star schema models, ETL and reports.'],['Manager BI, EC-Council','January 2023 to present. Governance, semantic model, integrations, CRM migration and team leadership.']]},
    {n:'Certificates',h:'Certificates and education',p:'',s:[...data.certs.map(c=>[c.t,c.by+'. '+c.when+'.']),['MCA','Master of Computer Applications, Andhra University.'],['B.Sc. Mathematics','Andhra University.']]},
@@ -422,6 +430,12 @@ section[id]{scroll-margin-top:30px}
 @media(max-width:600px){#cf{height:470px}.slide .art{height:140px}#dock{top:6px}}
 @media(min-width:901px){.sk{grid-template-columns:repeat(4,1fr);gap:18px}}
 @media(max-width:600px){.hud{gap:6px;padding:0 6px}.hud button{padding:7px 12px}.hud select{max-width:32vw;padding:7px 8px}}
+section[id]{scroll-margin-top:66px}
+.xp .tog{min-height:28px}#certlist a{display:inline-block;padding:4px 0}
+#dots button{position:relative}#dots button::after{content:"";position:absolute;inset:-9px -3px}
+.switch{transition:translate .35s,opacity .35s}
+@media(max-width:600px){.switch{right:8px;bottom:8px;padding:3px}.switch button{padding:8px 11px;font-size:.8rem}
+body:not(.story) .switch.away{translate:0 90px;opacity:0;pointer-events:none}}
 </style>
 <script>
 (function(){
@@ -456,7 +470,7 @@ if(!still){const els=q('section h2,section .lead,.facts>div,.card,.ct,.xp,.sk>di
 seen(q('.facts strong'),e=>{const end=e.textContent,n=parseInt(end),suf=end.replace(/\d+/,'');if(still)return;let t0;const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/1300);e.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)},.6);
 
 /* tool ribbon */
-const tools=['HubSpot','Salesforce','Zoho','Zendesk','SQL Server','Power BI','Microsoft Fabric','Data Factory','Synapse','Databricks','Power Automate','Tabular Editor','DAX Studio','GitHub','dbt (learning)'];
+const tools=['HubSpot','Salesforce','Zoho','Zendesk','SQL Server','Power BI','Microsoft Fabric','Data Factory','Synapse','Databricks','Power Automate','Tabular Editor','DAX Studio','GitHub','dbt'];
 const rib=el('div');rib.id='ribbon';rib.setAttribute('aria-label','Tools: '+tools.join(', '));const tr=el('div');tr.setAttribute('aria-hidden','true');(still?tools:[...tools,...tools]).forEach(t=>tr.append(el('span',t)));if(still)tr.style.cssText='flex-wrap:wrap;width:auto;justify-content:center;gap:8px';rib.append(tr);document.querySelector('.facts').parentNode.append(rib);
 
 /* navigation and scroll effects */
@@ -464,6 +478,8 @@ const bar=el('div');bar.id='bar';const dock=el('nav');dock.id='dock';dock.setAtt
 const items=[['layers','Layers'],['migration','Migration'],['work','Projects'],['dbt','dbt'],['experience','Experience'],['skills','Skills'],['certs','Certificates'],['contact','Contact']];
 items.forEach(([id,n])=>{const a=el('a',n);a.href='#'+id;dock.append(a)});document.body.append(bar,dock);
 const hero=document.querySelector('.hero');let on;
+let lastY=scrollY;const sw=document.querySelector('.switch');sw.classList.add('away');
+addEventListener('scroll',()=>{const d=scrollY-lastY;if(Math.abs(d)<6)return;sw.classList.toggle('away',d>0||scrollY<300);lastY=scrollY},{passive:true});
 function scrolled(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max?scrollY/max:0})`;dock.classList.toggle('show',scrollY>hero.offsetHeight*.6);
  if(!still&&scrollY<900)hero.style.setProperty('--par',scrollY*.25+'px');
  let cur=items[0][0];items.forEach(([id])=>{if($(id).getBoundingClientRect().top<innerHeight*.45)cur=id});
@@ -581,19 +597,19 @@ w.innerHTML=`<div class="proof"><div><h3>A bug that passed every test</h3><p cla
 <div><pre>where history_id not in (
     select history_id from {{ this }}
 )</pre><p class="lead">A clean run gives 27 passes, 1 intentional warning and no errors.</p></div></div>
-<div class="board"><header><h3>Sales and creator commerce dashboard</h3><div class="per" role="group" aria-label="Quarter"></div></header><div class="kpis"></div>
-<div class="plots"><div><b>Deals by stage</b><div class="cols"></div><div class="lbl"></div></div><div><b>Creator revenue mix</b><div class="mix"><div class="donut"><b></b></div><div class="key"></div></div></div></div>
-<small>A layout prototype with made-up figures. It is not Kit data, not company data and not production work.</small></div>`;
-const Q={Q1:['$72.5k','60%','$5.3k',[95,72,50,35,28]],Q2:['$91.0k','67%','$6.8k',[115,95,66,45,22]],Q3:['$64.0k','50%','$4.6k',[98,70,57,32,38]]};
-const stages=['Discovery','Qualified','Proposal','Won','Lost'],cols=w.querySelector('.cols'),per=w.querySelector('.per');
-stages.forEach(s=>{cols.append(el('i'));w.querySelector('.lbl').append(el('span',s))});
-function show(k){const v=Q[k];[...per.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
- w.querySelector('.kpis').replaceChildren(...[['Open pipeline',v[0]],['Closed win rate',v[1]],['Creator net sales, after refunds',v[2]]].map(([n,x])=>{const d=el('div');d.append(el('span',n),el('b',x));return d}));
- [...cols.children].forEach((c,i)=>{c.style.height=v[3][i]/1.15+'%';c.title=stages[i]})}
-Object.keys(Q).forEach(k=>{const b=el('button',k);b.onclick=()=>show(k);per.append(b)});show('Q1');
-const mix=[['Digital courses',31,'#f5b942'],['Templates',29,'#35d3c3'],['Membership',25,'#8da2ff'],['Other',15,'#c3ccfa']],donut=w.querySelector('.donut'),key=w.querySelector('.key');
-function slice(n){let at=0;donut.style.background=`conic-gradient(${mix.map((m,i)=>{const s=at;at+=m[1];return `${i===n?m[2]:m[2]+'66'} ${s}% ${at}%`}).join()})`;donut.firstChild.textContent=mix[n][1]+'%';[...key.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
-mix.forEach((m,i)=>{const b=el('button'),s=el('i');s.style.background=m[2];b.append(s,m[0]);b.onclick=()=>slice(i);key.append(b)});slice(0);
+<div class="board"><header><h3>Results from the dbt project, 2026</h3><div class="per" role="group" aria-label="Quarter"></div></header><div class="kpis"></div>
+<div class="plots"><div><b>Deals won by quarter</b><div class="cols"></div><div class="lbl"></div></div><div><b>Won amount by customer segment</b><div class="mix"><div class="donut"><b></b></div><div class="key"></div></div></div></div>
+<small>Synthetic data, taken from the project's own tables. Q4 is a part quarter. Some won deals have no amount recorded, so amounts are understated.</small></div>`;
+const Q={Q1:{won:3,closed:35,amt:9600,seg:[7200,2400,0]},Q2:{won:14,closed:45,amt:79200,seg:[63600,14400,1200]},Q3:{won:12,closed:51,amt:64800,seg:[50400,10800,3600]},Q4:{won:6,closed:17,amt:52800,seg:[28800,0,24000]}};
+const cols=w.querySelector('.cols'),per=w.querySelector('.per'),donut=w.querySelector('.donut'),key=w.querySelector('.key'),names=['Solo','Agency','Team'],tint=['#f5b942','#35d3c3','#8da2ff'],money=n=>'$'+(n/1000).toFixed(1)+'k';
+Object.keys(Q).forEach(k=>{const i=el('i');i.title=k+': '+Q[k].won+' deals won';cols.append(i);w.querySelector('.lbl').append(el('span',k+': '+Q[k].won))});
+let now,sel=0;
+function slice(n){sel=n;const v=Q[now];let at=0;donut.style.background=`conic-gradient(${v.seg.map((x,i)=>{const s=at;at+=x/v.amt*100;return `${i===n?tint[i]:tint[i]+'55'} ${s}% ${at}%`}).join()})`;donut.firstChild.textContent=Math.round(v.seg[n]/v.amt*100)+'%';[...key.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
+function show(k){now=k;const v=Q[k];[...per.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+ w.querySelector('.kpis').replaceChildren(...[['Win rate, closed deals only',(v.won/v.closed*100).toFixed(1)+'%'],['Won amount',money(v.amt)],['Deals closed',v.closed]].map(([n,x])=>{const d=el('div');d.append(el('span',n),el('b',x));return d}));
+ [...cols.children].forEach((c,i)=>{const q=Object.keys(Q)[i];c.style.height=Q[q].won/14*100+'%';c.style.opacity=q===k?1:.4});
+ key.replaceChildren(...names.map((n,i)=>{const b=el('button'),s=el('i');s.style.background=tint[i];b.append(s,n+' '+money(v.seg[i]));b.onclick=()=>slice(i);return b}));slice(sel)}
+Object.keys(Q).forEach(k=>{const b=el('button',k);b.onclick=()=>show(k);per.append(b)});show('Q3');
 })();
 </script>
 </body></html>

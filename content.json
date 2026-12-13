@@ -2,7 +2,7 @@
  "updates": [
   {
    "date": "Dec 2026",
-   "text": "Built a dbt sales pipeline project on synthetic CRM data, with AI assistance."
+   "text": "Built an independent dbt sales pipeline project on synthetic CRM data."
   },
   {
    "date": "Oct 2026",
@@ -158,11 +158,6 @@
  ],
  "certs": [
   {
-   "t": "Claude 101",
-   "by": "Claude Academy, Anthropic",
-   "when": "Issued Oct 2026"
-  },
-  {
    "t": "SQL",
    "by": "TestDome",
    "when": "Issued May 2026",
@@ -182,6 +177,11 @@
    "t": "Power BI Data Analyst Associate (PL-300)",
    "by": "Microsoft",
    "when": "Earned Dec 2022, expired Dec 2023"
+  },
+  {
+   "t": "Claude 101",
+   "by": "Claude Academy, Anthropic",
+   "when": "Issued Oct 2026"
   }
  ]
 }
