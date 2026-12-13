@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-llyXQUzW/VwfDyT3AtA9xAW5lWW2ITuNhXIG9bezc7U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Update my portfolio</title><style>
-*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#0f1640;color:#eef1ff;margin:0;padding:16px 16px 110px}main{max-width:720px;margin:auto}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#0f1640;color:#eef1ff;margin:0;padding:16px 16px 220px}main{max-width:720px;margin:auto}[hidden]{display:none!important}
 details{border:1px solid #ffffff33;border-radius:16px;margin:0 0 12px;padding:4px 16px}details[open]{padding-bottom:16px}summary{cursor:pointer;font-weight:700;padding:10px 0}
 details details{background:#ffffff0a}label{display:block;margin-top:10px;font-size:.88rem;color:#c3ccfa}
 input,textarea,select{width:100%;padding:9px;border-radius:8px;border:0;font:inherit;margin-top:3px;background:#fff;color:#141c48}
@@ -14,15 +14,19 @@ a{color:#35d3c3}a.b{color:#0f1640}#msg{color:#35d3c3}
 <p>Change anything below, then save with the two buttons at the bottom. The live site does not change until you save on GitHub.</p>
 <p>The medallion, migration and dbt sections are custom built and are not edited here.</p>
 <div id="app">Loading…</div>
-<details><summary>Replace my résumé</summary><p>Name your new file exactly <b>resume.pdf</b>, upload it, type <b>[skip netlify]</b> in the message box, then press "Commit changes".</p><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/upload/main">Upload new résumé</a></details>
+<details><summary>Replace my resume</summary><p>Name your new file exactly <b>resume.pdf</b>, upload it, type <b>[skip netlify]</b> in the message box, then press "Commit changes".</p><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/upload/main">Upload new resume</a></details>
 <textarea id="out" rows="6" readonly aria-label="New content.json" hidden></textarea>
 </main>
-<div id="save"><span id="msg" role="status">No changes yet.</span><button id="copy" type="button">1. Copy changes</button><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/edit/main/content.json">2. Paste on GitHub</a><span>On GitHub: select all, paste, type [skip netlify] in the message, commit.</span></div>
+<div id="save"><span id="msg" role="status">No changes yet.</span><button id="copy" type="button">1. Copy changes</button><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/edit/main/content.json">2. Paste on GitHub</a><button id="check" type="button">3. Check it is live</button><button id="drop" type="button" class="q" hidden>Discard changes</button><span>On GitHub: Ctrl+A, Ctrl+V, press "Commit changes", type [skip netlify], press "Commit changes" again.</span></div>
 <script>
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 let D,dirty=false;const open=new Set();
-const changed=()=>{dirty=true;$('out').value=JSON.stringify(D,null,1);$('msg').textContent='You have unsaved changes.'};
+const KEY='portfolio-draft';let BASE='';
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({base:BASE,draft:D}))}catch(e){}},forget=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
+const changed=()=>{dirty=true;$('out').value=JSON.stringify(D,null,1);store();$('msg').textContent='Changed here, not saved on GitHub yet.'};
 onbeforeunload=e=>{if(dirty)e.preventDefault()};
+// a skill typed but not yet added must not be lost
+const addTyped=()=>{let n=0;document.querySelectorAll('input[data-sk]').forEach(i=>{const v=i.value.trim(),a=D.skills[i.dataset.sk].items;if(v&&!a.includes(v)){a.push(v);n++}});if(n){changed();draw()}};
 function field(obj,key,label,type){const l=el('label',label),i=el(type==='area'?'textarea':'input');if(type==='area')i.rows=3;
  const list=type==='lines'||type==='commas';let box=i;if(type==='lines'){box=el('textarea');box.rows=7}
  box.value=list?(obj[key]||[]).join(type==='lines'?'\n':', '):(obj[key]??'');
@@ -37,7 +41,7 @@ function list(id,title,items,name,fields,blank,addText){const g=group(id,title+'
 function skills(){const g=group('sk','Skills');
  D.skills.forEach((s,i)=>{const d=group('sk'+i,s.t||'New category');d.append(field(s,'t','Category name'));
   const chips=el('div',null,'chips');s.items.forEach((x,j)=>chips.append(btn(x+'  ✕',act(()=>s.items.splice(j,1)))));d.append(chips);
-  const f=el('form'),inp=el('input');inp.placeholder='New skill';inp.setAttribute('aria-label','New skill in '+s.t);f.append(inp,el('button','Add skill'));
+  const f=el('form'),inp=el('input');inp.placeholder='New skill';inp.dataset.sk=i;inp.setAttribute('aria-label','New skill in '+s.t);f.append(inp,el('button','Add skill'));
   f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(v){act(()=>s.items.push(v))()}};d.append(f,...tools(D.skills,i));g.append(d)});
  g.append(btn('Add category',act(()=>{D.skills.push({t:'',items:[]});open.add('sk'+(D.skills.length-1))})));return g}
 function draw(){const y=scrollY,p=D.profile,top=group('pr','Headline and contact');
@@ -52,9 +56,21 @@ function draw(){const y=scrollY,p=D.profile,top=group('pr','Headline and contact
   list('ce','Certificates',D.certs,x=>x.t,x=>[field(x,'t','Name'),field(x,'by','Issued by'),field(x,'when','When'),field(x,'url','Link (optional, https://)')],()=>({t:'',by:'',when:''}),'Add certificate'),
   list('up','Updates',D.updates,x=>x.date+' '+x.text.slice(0,40),x=>[field(x,'date','Date'),field(x,'text','What happened','area')],()=>({date:'',text:''}),'Add update'));
  scrollTo(0,y)}
-fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;$('out').value=JSON.stringify(D,null,1);draw()}).catch(()=>$('app').textContent='Could not read content.json. Open it on GitHub, choose History, and copy the previous version back.');
-$('copy').onclick=()=>{if(!D)return;const bad=D.projects.some(p=>!p.t.trim())||D.skills.some(s=>!s.t.trim())||D.certs.some(c=>!c.t.trim());
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;BASE=JSON.stringify(d);
+ try{const k=JSON.parse(localStorage.getItem(KEY));if(k&&k.base===BASE&&JSON.stringify(k.draft)!==BASE){D=k.draft;$('msg').textContent='Your earlier changes are back. They are not saved on GitHub yet.';$('drop').hidden=false}else forget()}catch(e){}
+ $('out').value=JSON.stringify(D,null,1);draw()}).catch(()=>$('app').textContent='Could not read content.json. Open it on GitHub, choose History, and copy the previous version back.');
+$('copy').onclick=()=>{if(!D)return;addTyped();const bad=D.projects.some(p=>!p.t.trim())||D.skills.some(s=>!s.t.trim())||D.certs.some(c=>!c.t.trim());
  if(bad){$('msg').textContent='A project, skill category or certificate has no name. Fill it in or remove it.';return}
- $('out').value=JSON.stringify(D,null,1);const o=$('out');o.hidden=false;o.select();
- navigator.clipboard.writeText(o.value).then(()=>{o.hidden=true;dirty=false;$('msg').textContent='Copied. Now press "2. Paste on GitHub".'}).catch(()=>{$('msg').textContent='Copy the selected text in the box above.';o.scrollIntoView()})};
+ const o=$('out');o.value=JSON.stringify(D,null,1);o.hidden=false;o.select();store();
+ navigator.clipboard.writeText(o.value).then(()=>{o.hidden=true;dirty=false;$('msg').textContent='Copied, but not saved yet. Press "2. Paste on GitHub".'}).catch(()=>{$('msg').textContent='Copy the selected text in the box above.';o.scrollIntoView()})};
+const read=(url,opt)=>fetch(url,opt).then(r=>{if(!r.ok)throw Error(r.status);return r.text()});
+$('check').onclick=async()=>{if(!D)return;addTyped();const want=JSON.stringify(D),say=t=>$('msg').textContent=t,same=t=>{try{return JSON.stringify(JSON.parse(t))===want}catch(e){return false}};
+ say('Checking…');
+ try{if(same(await read('content.json?t='+Date.now(),{cache:'no-store'}))){BASE=want;dirty=false;forget();$('drop').hidden=true;return say('Saved and live. Refresh your portfolio to see it.')}
+  const repo=await read('https://api.github.com/repos/ADVenki/portfolio/contents/content.json?t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});
+  if(same(repo))return say('Saved on GitHub. It is still publishing: check again in 5 to 10 minutes.');
+  try{JSON.parse(repo)}catch(e){return say('The file on GitHub is broken. Open step 2, select all, paste once and commit again.')}
+  say('NOT saved. On GitHub press the green "Commit changes" button, then "Commit changes" again in the box.')}
+ catch(e){say('Could not check just now. Try again in a minute.')}};
+$('drop').onclick=()=>{if(confirm('Throw away your unsaved changes?')){forget();dirty=false;location.reload()}};
 </script></body></html>
