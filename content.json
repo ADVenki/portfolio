@@ -2,6 +2,10 @@
  "updates": [
   {
    "date": "Dec 2026",
+   "text": "Added HubSpot reporting projects for FireCompass and Cyber Insurance Academy, plus EGS and EC-Council University reporting."
+  },
+  {
+   "date": "Dec 2026",
    "text": "Built an independent dbt sales pipeline project on synthetic CRM data."
   },
   {
@@ -28,6 +32,61 @@
     "challenge": "CRM was moving from Zoho to Salesforce, and reporting for International, US and other business units, including Global Services invoices, had to keep working.",
     "did": "Rebuilt the reporting. Wrote Tabular Editor C# scripts to add measures in bulk and to create and swap relationships. Validated the data.",
     "result": "Stakeholder sign-off, with much less repetitive model work."
+   }
+  },
+  {
+   "a": "sales",
+   "t": "FireCompass HubSpot reporting",
+   "d": "Deal and lead tracking reports for FireCompass, an AI security SaaS platform that EC-Council has invested in. HubSpot data is staged in dataflows before reporting.",
+   "s": [
+    "HubSpot",
+    "Dataflows",
+    "Deals",
+    "Leads"
+   ],
+   "case": {
+    "challenge": "Sales needed to track deals and leads held in HubSpot.",
+    "did": "Staged the HubSpot data in dataflows and built deal and lead tracking reports on top."
+   }
+  },
+  {
+   "a": "sales",
+   "t": "Cyber Insurance Academy HubSpot reporting",
+   "d": "Deal and lead tracking reports for Cyber Insurance Academy, an EC-Council company, using the same staged HubSpot process.",
+   "s": [
+    "HubSpot",
+    "Dataflows",
+    "Deals",
+    "Leads"
+   ],
+   "case": {
+    "challenge": "A newly acquired company needed its deals and leads tracked.",
+    "did": "Applied the same process: HubSpot data staged in dataflows, then deal and lead tracking reports."
+   }
+  },
+  {
+   "a": "sales",
+   "t": "EC-Council Global Services (EGS) reporting",
+   "d": "Reporting for EC-Council's SaaS offerings under Global Services, which I have maintained for two years.",
+   "s": [
+    "SaaS",
+    "Reporting",
+    "Maintenance"
+   ]
+  },
+  {
+   "a": "edu",
+   "t": "EC-Council University (ECCU) reporting",
+   "d": "Student enrollment, lead process, payment tracking, academic history and other university reports.",
+   "s": [
+    "Enrollment",
+    "Leads",
+    "Payments",
+    "Academic records"
+   ],
+   "case": {
+    "challenge": "The university needed a view of students from first enquiry through to academic record.",
+    "did": "Built reports on enrollment, the lead process, payment tracking and academic history."
    }
   },
   {
@@ -182,6 +241,105 @@
    "t": "Claude 101",
    "by": "Claude Academy, Anthropic",
    "when": "Issued Oct 2026"
+  }
+ ],
+ "profile": {
+  "role": "Business Intelligence Manager, EC-Council",
+  "headline": "Data models that sales and business teams can trust.",
+  "lead": "Based in Hyderabad, with 7+ years in SQL, semantic modelling, Power BI and CRM data. Open to remote roles.",
+  "email": "analyst.venkey@gmail.com",
+  "phone": "+91 9133533666",
+  "linkedin": "https://www.linkedin.com/in/venkatesh-venki29"
+ },
+ "stats": [
+  {
+   "n": "7+",
+   "t": "years in BI and analytics"
+  },
+  {
+   "n": "10+",
+   "t": "data sources integrated"
+  },
+  {
+   "n": "15+",
+   "t": "dashboards on one semantic model"
+  },
+  {
+   "n": "7",
+   "t": "people led and mentored"
+  }
+ ],
+ "skills": [
+  {
+   "t": "Modelling and SQL",
+   "items": [
+    "Dimensional modelling",
+    "Star schema",
+    "SCD Type 1 and 2",
+    "CTEs and window functions",
+    "Stored procedures",
+    "dbt (independent project)"
+   ]
+  },
+  {
+   "t": "Power BI and semantic layer",
+   "items": [
+    "Advanced DAX",
+    "Power Query (M)",
+    "Dataflows",
+    "RLS and OLS",
+    "Tabular Editor C#",
+    "DAX Studio",
+    "ALM Toolkit"
+   ]
+  },
+  {
+   "t": "Platforms and automation",
+   "items": [
+    "Microsoft Fabric",
+    "Data Factory",
+    "Synapse",
+    "Databricks",
+    "Power Automate",
+    "Azure DevOps and Git"
+   ]
+  },
+  {
+   "t": "Business systems",
+   "items": [
+    "Salesforce",
+    "Zoho",
+    "HubSpot",
+    "Zendesk",
+    "Dialpad",
+    "SharePoint"
+   ]
+  }
+ ],
+ "experience": [
+  {
+   "when": "Jan 2023 to present",
+   "title": "Manager, Business Intelligence, EC-Council",
+   "points": [
+    "Designed the data governance framework adopted across BI workspaces.",
+    "Built a central semantic model that cut cross-report duplication by 40%.",
+    "Build HubSpot deal and lead reporting for FireCompass and Cyber Insurance Academy, with data staged in dataflows.",
+    "Have maintained reporting for EC-Council Global Services (EGS) for two years.",
+    "Deliver EC-Council University reporting on enrollment, leads, payments and academic history.",
+    "Automated refresh schedules with Power Automate.",
+    "Used Tabular Editor C# scripts for bulk measures and relationship changes during CRM migration.",
+    "Gather requirements from business teams and present to senior leadership.",
+    "Lead and mentor a team of seven while staying hands-on."
+   ]
+  },
+  {
+   "when": "Jul 2019 to Dec 2022",
+   "title": "BI Developer, Tata Consultancy Services",
+   "points": [
+    "Delivered Power BI solutions for clients, from requirements to reports.",
+    "Wrote advanced SQL and Power Query, and built star schema models.",
+    "Managed publishing, refresh and gateways, and trained client users."
+   ]
   }
  ]
 }

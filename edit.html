@@ -1,25 +1,60 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Update my portfolio</title><style>
-body{font:16px/1.5 system-ui,sans-serif;background:#0f1640;color:#eef1ff;margin:0;padding:20px}main{max-width:640px;margin:auto}
-fieldset{border:1px solid #ffffff33;border-radius:16px;margin:0 0 18px;padding:16px}legend{font-weight:700;padding:0 6px}
-label{display:block;margin-top:10px;font-size:.9rem}input,textarea,select{width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:0;font:inherit;margin-top:3px}
-button,a.b{display:inline-block;margin-top:12px;background:#f5b942;color:#0f1640;border:0;border-radius:30px;padding:9px 18px;font-weight:700;text-decoration:none;cursor:pointer}
-a{color:#35d3c3}li{margin:4px 0}li button{margin:0 0 0 8px;padding:2px 10px}#msg{color:#35d3c3;min-height:1.5em}</style></head><body><main>
-<h1>Update my portfolio</h1><p>Fill a form, press its Add button, then do the two steps at the bottom. Nothing changes on the live site until you save on GitHub.</p>
-<p id="msg" role="status"></p>
-<form id="fp"><fieldset><legend>Add a project</legend><label>Title<input name="t" required></label><label>Area<select name="a"><option value="sales">Sales and marketing</option><option value="platform">Data platform</option><option value="ops">Support and HR</option></select></label>
-<label>Short description<textarea name="d" required></textarea></label><label>Tools, separated by commas<input name="s" required></label>
-<p>Case study (optional, fill all three to show the button)</p><label>The need<textarea name="c1"></textarea></label><label>What I did<textarea name="c2"></textarea></label><label>Result<textarea name="c3"></textarea></label><button>Add project</button></fieldset></form>
-<form id="fc"><fieldset><legend>Add a certificate</legend><label>Name<input name="t" required></label><label>Issued by<input name="by" required></label><label>When, for example Issued Jan 2027<input name="when" required></label><label>Link (optional, starts with https://)<input name="url" type="url"></label><button>Add certificate</button></fieldset></form>
-<fieldset><legend>Projects on the site</legend><ul id="list"></ul></fieldset>
-<fieldset><legend>Save your changes</legend><p>Step 1: copy the new file.</p><button id="copy" type="button">Copy new content</button><textarea id="out" rows="8" readonly aria-label="New content.json"></textarea>
-<p>Step 2: open the file on GitHub, select everything, paste, then press "Commit changes".</p><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/edit/main/content.json">Open content.json on GitHub</a></fieldset>
-<fieldset><legend>Replace my résumé</legend><p>Name your new file exactly <b>resume.pdf</b>, upload it on the page below, then press "Commit changes".</p><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/upload/main">Upload new résumé</a></fieldset>
-</main><script>
-let D;const $=i=>document.getElementById(i);
-function draw(msg){$('out').value=JSON.stringify(D,null,1);$('msg').textContent=msg||'';$('list').replaceChildren(...D.projects.map((p,i)=>{const l=document.createElement('li'),b=document.createElement('button');l.textContent=p.t;b.type='button';b.textContent='Remove';b.onclick=()=>{D.projects.splice(i,1);draw('Removed. Now do the two save steps.')};l.append(b);return l}))}
-fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;draw()}).catch(()=>$('msg').textContent='Could not read content.json. Check it on GitHub for a typing mistake.');
-$('fp').onsubmit=e=>{e.preventDefault();if(!D)return;const f=Object.fromEntries(new FormData(e.target));const p={a:f.a,t:f.t.trim(),d:f.d.trim(),s:f.s.split(',').map(x=>x.trim()).filter(Boolean)};if(f.c1&&f.c2&&f.c3)p.case={challenge:f.c1,did:f.c2,result:f.c3};D.projects.push(p);e.target.reset();draw('Project added. Now do the two save steps.')};
-$('fc').onsubmit=e=>{e.preventDefault();if(!D)return;const f=Object.fromEntries(new FormData(e.target));if(!f.url)delete f.url;D.certs.unshift(f);e.target.reset();draw('Certificate added. Now do the two save steps.')};
-$('copy').onclick=()=>{$('out').select();$('msg').textContent='Selected. Copy it if it was not copied automatically.';navigator.clipboard.writeText($('out').value).then(()=>$('msg').textContent='Copied.').catch(()=>{})};
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#0f1640;color:#eef1ff;margin:0;padding:16px 16px 110px}main{max-width:720px;margin:auto}
+details{border:1px solid #ffffff33;border-radius:16px;margin:0 0 12px;padding:4px 16px}details[open]{padding-bottom:16px}summary{cursor:pointer;font-weight:700;padding:10px 0}
+details details{background:#ffffff0a}label{display:block;margin-top:10px;font-size:.88rem;color:#c3ccfa}
+input,textarea,select{width:100%;padding:9px;border-radius:8px;border:0;font:inherit;margin-top:3px;background:#fff;color:#141c48}
+button,a.b{display:inline-block;margin:10px 8px 0 0;background:#f5b942;color:#0f1640;border:0;border-radius:30px;padding:8px 16px;font:700 .92rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button.q{background:transparent;color:#eef1ff;border:1px solid #ffffff55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{margin:0;background:#ffffff14;color:#fff;font-weight:500}
+a{color:#35d3c3}a.b{color:#0f1640}#msg{color:#35d3c3}
+#save{position:fixed;left:0;right:0;bottom:0;background:#080d2bf7;padding:6px 16px 12px;text-align:center}#save span{display:block;font-size:.85rem}
+</style></head><body><main>
+<h1>Update my portfolio</h1>
+<p>Change anything below, then save with the two buttons at the bottom. The live site does not change until you save on GitHub.</p>
+<p>The medallion, migration and dbt sections are custom built and are not edited here.</p>
+<div id="app">Loading…</div>
+<details><summary>Replace my résumé</summary><p>Name your new file exactly <b>resume.pdf</b>, upload it, type <b>[skip netlify]</b> in the message box, then press "Commit changes".</p><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/upload/main">Upload new résumé</a></details>
+<textarea id="out" rows="6" readonly aria-label="New content.json" hidden></textarea>
+</main>
+<div id="save"><span id="msg" role="status">No changes yet.</span><button id="copy" type="button">1. Copy changes</button><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/edit/main/content.json">2. Paste on GitHub</a><span>On GitHub: select all, paste, type [skip netlify] in the message, commit.</span></div>
+<script>
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+let D,dirty=false;const open=new Set();
+const changed=()=>{dirty=true;$('out').value=JSON.stringify(D,null,1);$('msg').textContent='You have unsaved changes.'};
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
+function field(obj,key,label,type){const l=el('label',label),i=el(type==='area'?'textarea':'input');if(type==='area')i.rows=3;
+ const list=type==='lines'||type==='commas';let box=i;if(type==='lines'){box=el('textarea');box.rows=7}
+ box.value=list?(obj[key]||[]).join(type==='lines'?'\n':', '):(obj[key]??'');
+ box.oninput=()=>{obj[key]=list?box.value.split(type==='lines'?'\n':',').map(x=>x.trim()).filter(Boolean):box.value;changed()};l.append(box);return l}
+function group(id,title){const d=el('details');d.dataset.id=id;d.open=open.has(id);d.append(el('summary',title));return d}
+const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
+const act=fn=>()=>{document.querySelectorAll('details[data-id]').forEach(d=>d.open?open.add(d.dataset.id):open.delete(d.dataset.id));fn();changed();draw()};
+function tools(list,i){return [btn('Move up',act(()=>{if(i)list.splice(i-1,0,list.splice(i,1)[0])}),'q'),btn('Remove',()=>{if(confirm('Remove this item?'))act(()=>list.splice(i,1))()},'q')]}
+function list(id,title,items,name,fields,blank,addText){const g=group(id,title+' ('+items.length+')');
+ items.forEach((it,i)=>{const d=group(id+i,name(it)||'New item');fields(it).forEach(f=>d.append(f));d.append(...tools(items,i));g.append(d)});
+ g.append(btn(addText,act(()=>{items.unshift(blank());open.add(id);open.add(id+'0')})));return g}
+function skills(){const g=group('sk','Skills');
+ D.skills.forEach((s,i)=>{const d=group('sk'+i,s.t||'New category');d.append(field(s,'t','Category name'));
+  const chips=el('div',null,'chips');s.items.forEach((x,j)=>chips.append(btn(x+'  ✕',act(()=>s.items.splice(j,1)))));d.append(chips);
+  const f=el('form'),inp=el('input');inp.placeholder='New skill';inp.setAttribute('aria-label','New skill in '+s.t);f.append(inp,el('button','Add skill'));
+  f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(v){act(()=>s.items.push(v))()}};d.append(f,...tools(D.skills,i));g.append(d)});
+ g.append(btn('Add category',act(()=>{D.skills.push({t:'',items:[]});open.add('sk'+(D.skills.length-1))})));return g}
+function draw(){const y=scrollY,p=D.profile,top=group('pr','Headline and contact');
+ [['role','Job title line'],['headline','Headline'],['lead','Introduction','area'],['email','Email'],['phone','Mobile number'],['linkedin','LinkedIn link']].forEach(a=>top.append(field(p,...a)));
+ const nums=group('st','Key numbers');D.stats.forEach(s=>nums.append(field(s,'n','Number'),field(s,'t','What it counts')));
+ const areas=()=>({sales:'Sales and marketing',platform:'Data platform',ops:'Support and HR',edu:'Education'});
+ $('app').replaceChildren(top,nums,skills(),
+  list('pj','Projects',D.projects,x=>x.t,x=>{const l=el('label','Area'),s=el('select');Object.entries(areas()).forEach(([v,t])=>{const o=el('option',t);o.value=v;s.append(o)});s.value=x.a;s.onchange=()=>{x.a=s.value;changed()};l.append(s);
+    const c=x.case||{},w=el('div');[['challenge','Case study: the need'],['did','Case study: what I did'],['result','Case study: result (optional)']].forEach(([k,t])=>{const f=field(c,k,t,'area'),box=f.lastChild,save=box.oninput;box.oninput=()=>{save();if(c.challenge||c.did||c.result)x.case=c;else delete x.case;changed()};w.append(f)});
+    return [field(x,'t','Title'),l,field(x,'d','Short description','area'),field(x,'s','Tools, separated by commas','commas'),w]},()=>({a:'sales',t:'',d:'',s:[]}),'Add project'),
+  list('ex','Experience',D.experience,x=>x.title,x=>[field(x,'title','Job title and company'),field(x,'when','Dates'),field(x,'points','One point per line','lines')],()=>({when:'',title:'',points:[]}),'Add job'),
+  list('ce','Certificates',D.certs,x=>x.t,x=>[field(x,'t','Name'),field(x,'by','Issued by'),field(x,'when','When'),field(x,'url','Link (optional, https://)')],()=>({t:'',by:'',when:''}),'Add certificate'),
+  list('up','Updates',D.updates,x=>x.date+' '+x.text.slice(0,40),x=>[field(x,'date','Date'),field(x,'text','What happened','area')],()=>({date:'',text:''}),'Add update'));
+ scrollTo(0,y)}
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;$('out').value=JSON.stringify(D,null,1);draw()}).catch(()=>$('app').textContent='Could not read content.json. Open it on GitHub, choose History, and copy the previous version back.');
+$('copy').onclick=()=>{if(!D)return;const bad=D.projects.some(p=>!p.t.trim())||D.skills.some(s=>!s.t.trim())||D.certs.some(c=>!c.t.trim());
+ if(bad){$('msg').textContent='A project, skill category or certificate has no name. Fill it in or remove it.';return}
+ $('out').value=JSON.stringify(D,null,1);const o=$('out');o.hidden=false;o.select();
+ navigator.clipboard.writeText(o.value).then(()=>{o.hidden=true;dirty=false;$('msg').textContent='Copied. Now press "2. Paste on GitHub".'}).catch(()=>{$('msg').textContent='Copy the selected text in the box above.';o.scrollIntoView()})};
 </script></body></html>
