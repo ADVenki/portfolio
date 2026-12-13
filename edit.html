@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Update my portfolio</title><style>
+body{font:16px/1.5 system-ui,sans-serif;background:#0f1640;color:#eef1ff;margin:0;padding:20px}main{max-width:640px;margin:auto}
+fieldset{border:1px solid #ffffff33;border-radius:16px;margin:0 0 18px;padding:16px}legend{font-weight:700;padding:0 6px}
+label{display:block;margin-top:10px;font-size:.9rem}input,textarea,select{width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:0;font:inherit;margin-top:3px}
+button,a.b{display:inline-block;margin-top:12px;background:#f5b942;color:#0f1640;border:0;border-radius:30px;padding:9px 18px;font-weight:700;text-decoration:none;cursor:pointer}
+a{color:#35d3c3}li{margin:4px 0}li button{margin:0 0 0 8px;padding:2px 10px}#msg{color:#35d3c3;min-height:1.5em}</style></head><body><main>
+<h1>Update my portfolio</h1><p>Fill a form, press its Add button, then do the two steps at the bottom. Nothing changes on the live site until you save on GitHub.</p>
+<p id="msg" role="status"></p>
+<form id="fp"><fieldset><legend>Add a project</legend><label>Title<input name="t" required></label><label>Area<select name="a"><option value="sales">Sales and marketing</option><option value="platform">Data platform</option><option value="ops">Support and HR</option></select></label>
+<label>Short description<textarea name="d" required></textarea></label><label>Tools, separated by commas<input name="s" required></label>
+<p>Case study (optional, fill all three to show the button)</p><label>The need<textarea name="c1"></textarea></label><label>What I did<textarea name="c2"></textarea></label><label>Result<textarea name="c3"></textarea></label><button>Add project</button></fieldset></form>
+<form id="fc"><fieldset><legend>Add a certificate</legend><label>Name<input name="t" required></label><label>Issued by<input name="by" required></label><label>When, for example Issued Jan 2027<input name="when" required></label><label>Link (optional, starts with https://)<input name="url" type="url"></label><button>Add certificate</button></fieldset></form>
+<fieldset><legend>Projects on the site</legend><ul id="list"></ul></fieldset>
+<fieldset><legend>Save your changes</legend><p>Step 1: copy the new file.</p><button id="copy" type="button">Copy new content</button><textarea id="out" rows="8" readonly aria-label="New content.json"></textarea>
+<p>Step 2: open the file on GitHub, select everything, paste, then press "Commit changes".</p><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/edit/main/content.json">Open content.json on GitHub</a></fieldset>
+<fieldset><legend>Replace my résumé</legend><p>Name your new file exactly <b>resume.pdf</b>, upload it on the page below, then press "Commit changes".</p><a class="b" target="_blank" rel="noopener" href="https://github.com/ADVenki/portfolio/upload/main">Upload new résumé</a></fieldset>
+</main><script>
+let D;const $=i=>document.getElementById(i);
+function draw(msg){$('out').value=JSON.stringify(D,null,1);$('msg').textContent=msg||'';$('list').replaceChildren(...D.projects.map((p,i)=>{const l=document.createElement('li'),b=document.createElement('button');l.textContent=p.t;b.type='button';b.textContent='Remove';b.onclick=()=>{D.projects.splice(i,1);draw('Removed. Now do the two save steps.')};l.append(b);return l}))}
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;draw()}).catch(()=>$('msg').textContent='Could not read content.json. Check it on GitHub for a typing mistake.');
+$('fp').onsubmit=e=>{e.preventDefault();if(!D)return;const f=Object.fromEntries(new FormData(e.target));const p={a:f.a,t:f.t.trim(),d:f.d.trim(),s:f.s.split(',').map(x=>x.trim()).filter(Boolean)};if(f.c1&&f.c2&&f.c3)p.case={challenge:f.c1,did:f.c2,result:f.c3};D.projects.push(p);e.target.reset();draw('Project added. Now do the two save steps.')};
+$('fc').onsubmit=e=>{e.preventDefault();if(!D)return;const f=Object.fromEntries(new FormData(e.target));if(!f.url)delete f.url;D.certs.unshift(f);e.target.reset();draw('Certificate added. Now do the two save steps.')};
+$('copy').onclick=()=>{$('out').select();$('msg').textContent='Selected. Copy it if it was not copied automatically.';navigator.clipboard.writeText($('out').value).then(()=>$('msg').textContent='Copied.').catch(()=>{})};
+</script></body></html>

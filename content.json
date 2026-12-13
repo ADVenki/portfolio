@@ -1,0 +1,187 @@
+{
+ "updates": [
+  {
+   "date": "Dec 2026",
+   "text": "Built a dbt sales pipeline project on synthetic CRM data, with AI assistance."
+  },
+  {
+   "date": "Oct 2026",
+   "text": "Completed Claude 101 from Claude Academy, Anthropic."
+  },
+  {
+   "date": "May 2026",
+   "text": "Earned the TestDome SQL certificate and Google's AI Integration certificate."
+  }
+ ],
+ "projects": [
+  {
+   "a": "sales",
+   "t": "Zoho to Salesforce migration",
+   "d": "Rebuilt CRM reporting for International, US and other business units, including Global Services invoices. Used Tabular Editor scripts to add and swap relationships, and validated the data before sign-off.",
+   "s": [
+    "Zoho",
+    "Salesforce",
+    "Tabular Editor",
+    "Validation"
+   ],
+   "case": {
+    "challenge": "CRM was moving from Zoho to Salesforce, and reporting for International, US and other business units, including Global Services invoices, had to keep working.",
+    "did": "Rebuilt the reporting. Wrote Tabular Editor C# scripts to add measures in bulk and to create and swap relationships. Validated the data.",
+    "result": "Stakeholder sign-off, with much less repetitive model work."
+   }
+  },
+  {
+   "a": "sales",
+   "t": "Sales rep productivity",
+   "d": "Calls, meetings, emails, leave and holidays in one model that scores each rep's day for sales leadership.",
+   "s": [
+    "Dialpad",
+    "Ozonetel",
+    "Salesken",
+    "DAX"
+   ],
+   "case": {
+    "challenge": "Sales leadership needed one view of each rep's day, while activity sat in separate calling, meeting, email and leave systems.",
+    "did": "Unified Dialpad, Ozonetel, Salesken, Teams, Outlook and HR leave data into one model.",
+    "result": "Daily rep-level productivity scores for sales leadership."
+   }
+  },
+  {
+   "a": "sales",
+   "t": "HubSpot deal pipeline",
+   "d": "Stage conversion, disqualification heatmap and closed-lost causes show where deals stall.",
+   "s": [
+    "HubSpot",
+    "Power BI",
+    "Funnel model"
+   ],
+   "case": {
+    "challenge": "Sales needed to see where deals stall.",
+    "did": "Built a HubSpot pipeline dashboard with stage conversion rates, a disqualification heatmap and a closed-lost root-cause breakdown.",
+    "result": "Sales can see the stages and reasons behind lost deals."
+   }
+  },
+  {
+   "a": "sales",
+   "t": "Marketing full funnel",
+   "d": "Leads to MQL to SQL, cost per lead, ROAS and channel attribution for weekly budget decisions.",
+   "s": [
+    "Attribution",
+    "ROAS",
+    "DAX"
+   ],
+   "case": {
+    "challenge": "Weekly campaign budget decisions needed the funnel from first lead to sales-qualified lead.",
+    "did": "Delivered Leads, MQL, SQL, cost per lead, ROAS and channel attribution.",
+    "result": "Used for weekly campaign budget decisions."
+   }
+  },
+  {
+   "a": "platform",
+   "t": "Automated refresh and ingestion",
+   "d": "Power Automate flows run refresh schedules and file email attachments into SharePoint for recurring data feeds.",
+   "s": [
+    "Power Automate",
+    "Outlook",
+    "SharePoint"
+   ]
+  },
+  {
+   "a": "platform",
+   "t": "Central semantic model",
+   "d": "One source of truth behind 15+ dashboards, with row and object level security and 40% less duplication.",
+   "s": [
+    "Star schema",
+    "RLS and OLS",
+    "Dataflows"
+   ],
+   "case": {
+    "challenge": "Reports needed a single source of truth instead of repeating the same logic.",
+    "did": "Designed a star and composite schema semantic model with row level security.",
+    "result": "Cross-report duplication cut by 40%."
+   }
+  },
+  {
+   "a": "platform",
+   "t": "Data governance framework",
+   "d": "Ownership, access control, naming, documentation and audit trails, adopted across BI workspaces.",
+   "s": [
+    "Policy",
+    "Lineage",
+    "Standards"
+   ],
+   "case": {
+    "challenge": "BI workspaces needed shared rules for who owns data and who can see it.",
+    "did": "Designed a framework covering ownership, access control, naming, metric documentation and audit trails.",
+    "result": "Adopted across all BI workspaces."
+   }
+  },
+  {
+   "a": "platform",
+   "t": "Multi-source integration",
+   "d": "10+ sources joined with validation, reconciliation and incremental loads.",
+   "s": [
+    "SQL Server",
+    "Databricks",
+    "REST APIs",
+    "Data Factory"
+   ]
+  },
+  {
+   "a": "platform",
+   "t": "Fabric lakehouse BI",
+   "d": "Lakehouse ingestion and Dataflows Gen2 feeding a Direct Lake semantic model.",
+   "s": [
+    "Microsoft Fabric",
+    "Direct Lake"
+   ]
+  },
+  {
+   "a": "ops",
+   "t": "Zendesk support intelligence",
+   "d": "SLA breaches, stage counts and agent load helped the team reduce first response time.",
+   "s": [
+    "Zendesk",
+    "SLA",
+    "Power BI"
+   ]
+  },
+  {
+   "a": "ops",
+   "t": "HR workforce analytics",
+   "d": "Attrition cohorts and hiring velocity in a monthly leadership pack.",
+   "s": [
+    "HR data",
+    "Cohorts"
+   ]
+  }
+ ],
+ "certs": [
+  {
+   "t": "Claude 101",
+   "by": "Claude Academy, Anthropic",
+   "when": "Issued Oct 2026"
+  },
+  {
+   "t": "SQL",
+   "by": "TestDome",
+   "when": "Issued May 2026",
+   "url": "https://www.testdome.com/certificates/0fa128baae084231a5d3e6452bc56abc"
+  },
+  {
+   "t": "AI Integration",
+   "by": "Google",
+   "when": "Issued May 2026"
+  },
+  {
+   "t": "Databricks for Business Leaders",
+   "by": "Simplilearn",
+   "when": "Issued Apr 2026"
+  },
+  {
+   "t": "Power BI Data Analyst Associate (PL-300)",
+   "by": "Microsoft",
+   "when": "Earned Dec 2022, expired Dec 2023"
+  }
+ ]
+}
