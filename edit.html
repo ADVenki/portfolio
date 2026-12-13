@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-llyXQUzW/VwfDyT3AtA9xAW5lWW2ITuNhXIG9bezc7U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1JZvHn0hQ6W2+1nW0svx73oHXdNqSLY2RT0cNBwaiv4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Update my portfolio</title><style>
 *{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#0f1640;color:#eef1ff;margin:0;padding:16px 16px 220px}main{max-width:720px;margin:auto}[hidden]{display:none!important}
 details{border:1px solid #ffffff33;border-radius:16px;margin:0 0 12px;padding:4px 16px}details[open]{padding-bottom:16px}summary{cursor:pointer;font-weight:700;padding:10px 0}
@@ -68,7 +68,9 @@ $('check').onclick=async()=>{if(!D)return;addTyped();const want=JSON.stringify(D
  say('Checking…');
  try{if(same(await read('content.json?t='+Date.now(),{cache:'no-store'}))){BASE=want;dirty=false;forget();$('drop').hidden=true;return say('Saved and live. Refresh your portfolio to see it.')}
   const repo=await read('https://api.github.com/repos/ADVenki/portfolio/contents/content.json?t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});
-  if(same(repo))return say('Saved on GitHub. It is still publishing: check again in 5 to 10 minutes.');
+  if(same(repo)){let failed=false;
+   try{const run=JSON.parse(await read('https://api.github.com/repos/ADVenki/portfolio/actions/runs?branch=main&per_page=20&t='+Date.now(),{cache:'no-store'})).workflow_runs.find(x=>x.name==='pages build and deployment');failed=run&&run.conclusion==='failure'}catch(e){}
+   return say(failed?'Saved on GitHub, but GitHub failed to publish it. An automatic retry should run: check again in 15 minutes.':'Saved on GitHub. It is still publishing: check again in 5 to 10 minutes.')}
   try{JSON.parse(repo)}catch(e){return say('The file on GitHub is broken. Open step 2, select all, paste once and commit again.')}
   say('NOT saved. On GitHub press the green "Commit changes" button, then "Commit changes" again in the box.')}
  catch(e){say('Could not check just now. Try again in a minute.')}};
