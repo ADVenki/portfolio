@@ -1,0 +1,38 @@
+# If GitHub's "pages build and deployment" fails, run the failed step again (up to 3 times).
+name: Retry failed publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  actions: write
+concurrency:
+  group: retry-publish
+  cancel-in-progress: true
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          find_run() {
+            gh run list -R "$REPO" -c "$SHA" --json databaseId,workflowName \
+              -q '[.[] | select(.workflowName=="pages-build-deployment" or .workflowName=="pages build and deployment")][0].databaseId'
+          }
+          id=""
+          for i in $(seq 20); do id=$(find_run); [ -n "$id" ] && break; sleep 15; done
+          if [ -z "$id" ]; then echo "No publish run found for this save"; exit 1; fi
+          for try in 1 2 3 4; do
+            if gh run watch "$id" -R "$REPO" --exit-status --interval 30; then echo "Published"; exit 0; fi
+            [ "$try" = 4 ] && break
+            echo "Publish failed. Retry $try of 3 in 2 minutes."
+            sleep 120
+            gh run rerun "$id" --failed -R "$REPO"
+            sleep 30
+          done
+          echo "Still failing after 3 retries. Check https://www.githubstatus.com"
+          exit 1
