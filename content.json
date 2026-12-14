@@ -290,7 +290,8 @@
     "RLS and OLS",
     "Tabular Editor C#",
     "DAX Studio",
-    "ALM Toolkit"
+    "ALM Toolkit",
+    "MCP"
    ]
   },
   {
@@ -301,7 +302,8 @@
     "Synapse",
     "Databricks",
     "Power Automate",
-    "Azure DevOps and Git"
+    "Azure DevOps and Git",
+    "Claude"
    ]
   },
   {
