@@ -307,6 +307,15 @@
    ]
   },
   {
+   "t": "Billing, payments and enrollment",
+   "items": [
+    "Invoice tracking",
+    "Payment tracking",
+    "Invoice data validation",
+    "Student enrollment reporting"
+   ]
+  },
+  {
    "t": "Business systems",
    "items": [
     "Salesforce",
@@ -329,9 +338,9 @@
     "Built a central semantic model that cut cross-report duplication by 40%.",
     "Build HubSpot deal and lead reporting for FireCompass and Cyber Insurance Academy, with data staged in dataflows.",
     "Have maintained reporting for EC-Council Global Services (EGS) for two years.",
-    "Deliver EC-Council University reporting on enrollment, leads, payments and academic history.",
+    "Deliver EC-Council University reporting on student enrollment (course sign-ups), leads, payment tracking and academic history.",
     "Automated refresh schedules with Power Automate.",
-    "Used Tabular Editor C# scripts for bulk measures and relationship changes during CRM migration.",
+    "Used Tabular Editor C# scripts for bulk measures and relationship changes during the Zoho to Salesforce migration, which included Global Services invoice and payment data.",
     "Gather requirements from business teams and present to senior leadership.",
     "Lead and mentor a team of seven while staying hands-on."
    ]
